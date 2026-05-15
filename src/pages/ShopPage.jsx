@@ -276,31 +276,37 @@ export default function ShopPage() {
 
               {/* PRODUCT GRID */}
 
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {products.map((product) => (
                   <article
                     key={product.id}
-                    className="overflow-hidden rounded-[28px] bg-white shadow-soft ring-1 ring-slate-200"
+                    className="flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-soft ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl"
                   >
-                    <div className="aspect-[16/11] bg-slate-100">
+                    {/* IMAGE */}
+
+                    <div className="aspect-[4/3] overflow-hidden bg-slate-100">
                       <img
                         src={
                           product.imageUrl ||
                           "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
                         }
                         alt={product.name}
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition duration-300 hover:scale-105"
                       />
                     </div>
 
-                    <div className="space-y-3 p-4">
+                    {/* CONTENT */}
+
+                    <div className="flex flex-1 flex-col p-5">
+                      {/* TOP */}
+
                       <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <h3 className="font-bold text-slate-900">
+                        <div className="min-w-0">
+                          <h3 className="line-clamp-2 text-lg font-black text-slate-900">
                             {product.name}
                           </h3>
 
-                          <p className="text-xs text-slate-500">
+                          <p className="mt-1 text-sm text-slate-500">
                             {product.category || "General"}
                           </p>
                         </div>
@@ -312,21 +318,25 @@ export default function ShopPage() {
                         </Badge>
                       </div>
 
-                      <p className="line-clamp-2 text-sm text-slate-600">
+                      {/* DESCRIPTION */}
+
+                      <p className="mt-4 line-clamp-3 flex-1 text-sm leading-6 text-slate-600">
                         {product.description}
                       </p>
 
-                      <div className="flex items-center justify-between">
-                        <div className="text-lg font-black text-emerald-700">
+                      {/* FOOTER */}
+
+                      <div className="mt-5 flex items-center justify-between gap-3">
+                        <div className="text-xl font-black text-emerald-700">
                           {formatMoney(product.price)}
                         </div>
 
                         <button
                           onClick={() => addToCart(product)}
-                          className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-600"
+                          className="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-600 active:scale-95"
                         >
                           <ShoppingCart size={16} />
-                          Thêm
+                          
                         </button>
                       </div>
                     </div>
